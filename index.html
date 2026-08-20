@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Habilidades Agosto 2026</title>
+<style>
+  :root {
+    --wa-green: #25D366;
+    --wa-green-dark: #1FAF56;
+    --card-bg: #FFFFFF;
+    --text-dark: #1a1a1a;
+    --text-muted: #6b7280;
+    --avatar-bg: #F6E3C5;
+    --avatar-icon: #7a5a2f;
+    --alert-red: #E63946;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--wa-green);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ---------- PANTALLA 1: réplica del cartel ---------- */
+  #join-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .avatar-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--avatar-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -42px;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  }
+
+  .card {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 56px 32px 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .course-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .course-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .status-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0 4px;
+  }
+
+  .spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #E5E7EB;
+    border-top-color: var(--wa-green);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .status-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    min-height: 20px;
+  }
+
+  .page-footer {
+    margin-top: 28px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+
+  /* ---------- PANTALLA 2: revelación ---------- */
+  #reveal-screen {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal-card {
+    width: 100%;
+    background: #111B21;
+    border-radius: 20px;
+    padding: 44px 30px 34px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    color: white;
+  }
+
+  .reveal-emoji {
+    font-size: 52px;
+    margin-bottom: 12px;
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+  .reveal-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    color: var(--alert-red);
+  }
+
+  .reveal-sub {
+    font-size: 14.5px;
+    color: #cfd8dc;
+    line-height: 1.6;
+    margin-bottom: 26px;
+  }
+
+  .tips {
+    width: 100%;
+    text-align: left;
+  }
+
+  .tip {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--wa-green);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #e4e8eb;
+  }
+
+  .tip-icon { flex-shrink: 0; font-size: 16px; }
+
+  .reveal-footer {
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- PANTALLA 1: idéntica al cartel -->
+  <div id="join-screen">
+    <div class="avatar-circle">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+        <circle cx="9" cy="8" r="3" fill="#7a5a2f"/>
+        <path d="M3.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" stroke="#7a5a2f" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="16" cy="9" r="2.4" fill="#7a5a2f" opacity="0.7"/>
+        <path d="M14.5 13.5c2.3.3 4 2.1 4 5" stroke="#7a5a2f" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="course-title">Curso Habilidades Agosto 2026</div>
+      <div class="course-sub">Grupo de WhatsApp</div>
+      <div class="status-box">
+        <div class="spinner"></div>
+        <div class="status-text" id="status-text">Conectando…</div>
+      </div>
+    </div>
+    <div class="page-footer">
+      No compartas este enlace con personas que no conocés.
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: revelación -->
+  <div id="reveal-screen">
+    <div class="reveal-card">
+      <div class="reveal-emoji">😄</div>
+      <div class="reveal-title">CAÍSTE</div>
+      <div class="reveal-sub">
+        Este QR podría haberte llevado a cualquier sitio — no a un grupo real.
+        Un código QR no garantiza que el destino sea seguro.
+      </div>
+      <div class="tips">
+        <div class="tip"><span class="tip-icon">🔍</span> Mirá siempre el dominio antes de tocar cualquier botón.</div>
+        <div class="tip"><span class="tip-icon">🔑</span> No ingreses contraseñas ni datos desde enlaces sospechosos.</div>
+        <div class="tip"><span class="tip-icon">📲</span> Si tenés dudas, entrá al servicio por tu cuenta, no por el enlace.</div>
+      </div>
+    </div>
+    <div class="reveal-footer">
+      Ejercicio de concientización sobre seguridad con códigos QR
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Simula el "unirse al grupo" antes de revelar
+  const statusText = document.getElementById('status-text');
+  const messages = ["Conectando…", "Verificando enlace…", "Uniéndote al grupo…"];
+  let i = 0;
+  const interval = setInterval(() => {
+    i++;
+    if (i < messages.length) {
+      statusText.textContent = messages[i];
+    } else {
+      clearInterval(interval);
+      document.getElementById('join-screen').style.display = 'none';
+      document.getElementById('reveal-screen').style.display = 'flex';
+    }
+  }, 900);
+</script>
+
+</body>
+</html>
